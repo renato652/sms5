@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMS Gold Business</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0a0a0a;
+color:#fff;
+overflow-x:hidden;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+min-height:100vh;
+display:flex;
+align-items:center;
+background:radial-gradient(circle at top,#3b2f00,#000000 60%);
+position:relative;
+}
+
+header::after{
+content:'';
+position:absolute;
+width:700px;
+height:700px;
+background:#ffd700;
+filter:blur(250px);
+opacity:0.08;
+top:-300px;
+right:-200px;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:5rem;
+line-height:1.1;
+margin-bottom:25px;
+font-weight:800;
+}
+
+.hero h1 span{
+color:#ffd700;
+}
+
+.hero p{
+font-size:1.2rem;
+line-height:1.8;
+color:#d1d5db;
+margin-bottom:35px;
+}
+
+.btn{
+display:inline-block;
+padding:18px 38px;
+background:#ffd700;
+color:#000;
+font-weight:bold;
+text-decoration:none;
+border-radius:50px;
+transition:0.3s;
+font-size:1rem;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(255,215,0,0.3);
+}
+
+.dashboard{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+padding:35px;
+border-radius:30px;
+backdrop-filter:blur(10px);
+}
+
+.topbar{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+.ball{
+width:14px;
+height:14px;
+border-radius:50%;
+background:#ffd700;
+}
+
+.box{
+background:#111111;
+padding:20px;
+border-radius:18px;
+margin-bottom:18px;
+border-left:4px solid #ffd700;
+}
+
+.box h3{
+margin-bottom:10px;
+color:#ffd700;
+}
+
+section{
+padding:110px 0;
+}
+
+.title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.title h2{
+font-size:3.2rem;
+color:#ffd700;
+margin-bottom:15px;
+}
+
+.title p{
+color:#9ca3af;
+font-size:1.1rem;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:#111111;
+padding:40px 30px;
+border-radius:25px;
+transition:0.3s;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#ffd700;
+}
+
+.card .icon{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.card h3{
+margin-bottom:15px;
+color:#ffd700;
+}
+
+.card p{
+line-height:1.8;
+color:#d1d5db;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+}
+
+.stat{
+background:#111111;
+padding:40px;
+text-align:center;
+border-radius:25px;
+}
+
+.stat h3{
+font-size:3rem;
+color:#ffd700;
+margin-bottom:10px;
+}
+
+.plans{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.plan{
+background:#111111;
+padding:45px;
+text-align:center;
+border-radius:30px;
+position:relative;
+}
+
+.plan.popular{
+border:2px solid #ffd700;
+transform:scale(1.05);
+}
+
+.badge{
+position:absolute;
+top:-15px;
+left:50%;
+transform:translateX(-50%);
+background:#ffd700;
+color:#000;
+padding:8px 20px;
+border-radius:30px;
+font-weight:bold;
+}
+
+.plan h3{
+font-size:2rem;
+margin-bottom:20px;
+color:#ffd700;
+}
+
+.price{
+font-size:4rem;
+font-weight:bold;
+margin-bottom:25px;
+}
+
+.plan ul{
+list-style:none;
+margin-bottom:35px;
+}
+
+.plan li{
+margin:15px 0;
+color:#d1d5db;
+}
+
+.cta{
+background:linear-gradient(135deg,#ffd700,#b8860b);
+padding:90px 40px;
+border-radius:35px;
+text-align:center;
+color:#000;
+}
+
+.cta h2{
+font-size:3.5rem;
+margin-bottom:20px;
+}
+
+.cta p{
+font-size:1.2rem;
+margin-bottom:35px;
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:#6b7280;
+}
+
+@media(max-width:900px){
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:3rem;
+}
+
+.title h2,
+.cta h2{
+font-size:2.3rem;
+}
+
+.plan.popular{
+transform:none;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container hero">
+
+<div>
+<h1>SMS <span>Luxury</span> Marketing</h1>
+
+<p>
+A plataforma premium de disparo de SMS integrada ao WhatsApp para empresas que querem aumentar vendas e escalar resultados rapidamente.
+</p>
+
+<a href="https://wa.me/5511974914955" class="btn">
+FALAR NO WHATSAPP
+</a>
+</div>
+
+<div class="dashboard">
+<div class="topbar">
+<div class="ball"></div>
+<div class="ball"></div>
+<div class="ball"></div>
+</div>
+
+<div class="box">
+<h3>📩 Campanhas Automáticas</h3>
+<p>Disparo inteligente de SMS em massa.</p>
+</div>
+
+<div class="box">
+<h3>💬 Conversão no WhatsApp</h3>
+<p>Clientes chegam direto no seu atendimento.</p>
+</div>
+
+<div class="box">
+<h3>📈 Relatórios Avançados</h3>
+<p>Acompanhe cliques e conversões em tempo real.</p>
+</div>
+
+<div class="box">
+<h3>🚀 Escala Profissional</h3>
+<p>Estrutura pronta para grandes campanhas.</p>
+</div>
+
+</div>
+</div>
+</header>
+
+<section>
+<div class="container">
+
+<div class="title">
+<h2>Vantagens da Plataforma</h2>
+<p>Tecnologia avançada para aumentar suas vendas.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Entrega Instantânea</h3>
+<p>Milhares de mensagens enviadas rapidamente.</p>
+</div>
+
+<div class="card">
+<div class="icon">📲</div>
+<h3>WhatsApp Integrado</h3>
+<p>Leve clientes direto para uma conversa.</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Métricas Premium</h3>
+<p>Controle total dos resultados das campanhas.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔒</div>
+<h3>Servidor Seguro</h3>
+<p>Alta estabilidade e proteção dos dados.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="title">
+<h2>Nossos Resultados</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>+98%</h3>
+<p>Entrega de SMS</p>
+</div>
+
+<div class="stat">
+<h3>24h</h3>
+<p>Suporte Premium</p>
+</div>
+
+<div class="stat">
+<h3>+500k</h3>
+<p>Mensagens enviadas</p>
+</div>
+
+<div class="stat">
+<h3>+350%</h3>
+<p>Mais conversão</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="title">
+<h2>Planos Disponíveis</h2>
+<p>Escolha a solução ideal para seu negócio.</p>
+</div>
+
+<div class="plans">
+
+<div class="plan">
+<h3>Starter</h3>
+<div class="price">R$97</div>
+<ul>
+<li>5.000 SMS</li>
+<li>WhatsApp integrado</li>
+<li>Dashboard completo</li>
+<li>Suporte online</li>
+</ul>
+<a href="https://wa.me/5511974914955" class="btn">CONTRATAR</a>
+</div>
+
+<div class="plan popular">
+<div class="badge">MAIS VENDIDO</div>
+<h3>Professional</h3>
+<div class="price">R$197</div>
+<ul>
+<li>20.000 SMS</li>
+<li>Automação avançada</li>
+<li>API Premium</li>
+<li>Suporte prioritário</li>
+</ul>
+<a href="https://wa.me/5511974914955" class="btn">COMEÇAR AGORA</a>
+</div>
+
+<div class="plan">
+<h3>Enterprise</h3>
+<div class="price">FULL</div>
+<ul>
+<li>SMS ilimitado</li>
+<li>Servidor dedicado</li>
+<li>Gerente exclusivo</li>
+<li>Estrutura escalável</li>
+</ul>
+<a href="https://wa.me/5511974914955" class="btn">FALAR COMERCIAL</a>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta">
+<h2>Escalone Suas Vendas Hoje</h2>
+<p>
+Automatize campanhas de SMS e converta clientes diretamente pelo WhatsApp.
+</p>
+
+<a href="https://wa.me/5511974914955" class="btn" style="background:#000;color:#ffd700;">
+CHAMAR NO WHATSAPP
+</a>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 SMS Luxury Marketing - Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
